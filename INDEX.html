@@ -1,0 +1,1321 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>VIVIRO — Build. Launch. Grow.</title>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:wght@300;400;500&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0a0a0a;
+    --bg2: #111111;
+    --bg3: #181818;
+    --glass: rgba(255,255,255,0.04);
+    --glass-border: rgba(255,255,255,0.08);
+    --red: #e50914;
+    --red-dim: rgba(229,9,20,0.15);
+    --red-glow: rgba(229,9,20,0.25);
+    --white: #f0f0f0;
+    --muted: #666;
+    --text: #c8c8c8;
+    --font-display: 'Bebas Neue', sans-serif;
+    --font-body: 'DM Sans', sans-serif;
+    --font-mono: 'DM Mono', monospace;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: var(--font-body);
+    font-weight: 300;
+    overflow-x: hidden;
+  }
+
+  /* NOISE OVERLAY */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E");
+    pointer-events: none;
+    z-index: 1000;
+    opacity: 0.4;
+  }
+
+  /* NAV */
+  nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 900;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 1.2rem 4rem;
+    background: rgba(10,10,10,0.85);
+    backdrop-filter: blur(16px);
+    border-bottom: 1px solid var(--glass-border);
+  }
+
+  .nav-logo {
+    font-family: var(--font-display);
+    font-size: 2rem;
+    letter-spacing: 0.12em;
+    color: var(--white);
+    text-decoration: none;
+  }
+
+  .nav-logo span { color: var(--red); }
+
+  .nav-links {
+    display: flex;
+    gap: 2.5rem;
+    list-style: none;
+  }
+
+  .nav-links a {
+    color: var(--muted);
+    text-decoration: none;
+    font-size: 0.8rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    transition: color 0.2s;
+    font-weight: 400;
+  }
+
+  .nav-links a:hover { color: var(--white); }
+
+  .nav-admin-btn {
+    background: transparent;
+    border: 1px solid var(--glass-border);
+    color: var(--muted);
+    padding: 0.4rem 1rem;
+    font-family: var(--font-mono);
+    font-size: 0.7rem;
+    cursor: pointer;
+    transition: all 0.2s;
+    letter-spacing: 0.08em;
+  }
+
+  .nav-admin-btn:hover {
+    border-color: var(--red);
+    color: var(--red);
+  }
+
+  /* HERO */
+  .hero {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    padding: 0 4rem;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero-bg-line {
+    position: absolute;
+    right: 0; top: 0; bottom: 0;
+    width: 40%;
+    background: linear-gradient(to right, transparent, var(--red-dim));
+    pointer-events: none;
+  }
+
+  .hero-grid-lines {
+    position: absolute;
+    inset: 0;
+    background-image: 
+      linear-gradient(rgba(255,255,255,0.02) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(255,255,255,0.02) 1px, transparent 1px);
+    background-size: 60px 60px;
+    pointer-events: none;
+  }
+
+  .hero-content { position: relative; z-index: 2; max-width: 700px; }
+
+  .hero-tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    background: var(--red-dim);
+    border: 1px solid var(--red-glow);
+    padding: 0.3rem 0.8rem;
+    font-family: var(--font-mono);
+    font-size: 0.7rem;
+    color: var(--red);
+    letter-spacing: 0.1em;
+    margin-bottom: 2rem;
+  }
+
+  .hero-tag::before {
+    content: '';
+    width: 6px; height: 6px;
+    background: var(--red);
+    border-radius: 50%;
+    animation: pulse 2s infinite;
+  }
+
+  @keyframes pulse {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.3; }
+  }
+
+  .hero h1 {
+    font-family: var(--font-display);
+    font-size: clamp(4rem, 10vw, 9rem);
+    line-height: 0.92;
+    letter-spacing: 0.04em;
+    color: var(--white);
+    margin-bottom: 0.3em;
+  }
+
+  .hero h1 .accent { color: var(--red); }
+
+  .hero-sub {
+    font-family: var(--font-mono);
+    font-size: 0.85rem;
+    letter-spacing: 0.2em;
+    color: var(--muted);
+    text-transform: uppercase;
+    margin-bottom: 2rem;
+  }
+
+  .hero-desc {
+    font-size: 1rem;
+    line-height: 1.75;
+    color: var(--text);
+    max-width: 480px;
+    margin-bottom: 2.5rem;
+  }
+
+  .hero-cta {
+    display: flex;
+    gap: 1rem;
+    flex-wrap: wrap;
+  }
+
+  .btn-primary {
+    background: var(--red);
+    color: #fff;
+    border: none;
+    padding: 0.85rem 2rem;
+    font-family: var(--font-body);
+    font-weight: 500;
+    font-size: 0.85rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    cursor: pointer;
+    text-decoration: none;
+    display: inline-block;
+    transition: all 0.2s;
+  }
+
+  .btn-primary:hover { background: #ff1a27; }
+
+  .btn-ghost {
+    background: transparent;
+    color: var(--white);
+    border: 1px solid var(--glass-border);
+    padding: 0.85rem 2rem;
+    font-family: var(--font-body);
+    font-weight: 400;
+    font-size: 0.85rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    cursor: pointer;
+    text-decoration: none;
+    display: inline-block;
+    transition: all 0.2s;
+  }
+
+  .btn-ghost:hover { border-color: var(--white); }
+
+  /* SECTIONS */
+  section {
+    padding: 7rem 4rem;
+  }
+
+  .section-label {
+    font-family: var(--font-mono);
+    font-size: 0.7rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--red);
+    margin-bottom: 0.75rem;
+  }
+
+  .section-title {
+    font-family: var(--font-display);
+    font-size: clamp(2.5rem, 5vw, 4.5rem);
+    letter-spacing: 0.06em;
+    color: var(--white);
+    line-height: 1;
+    margin-bottom: 1.5rem;
+  }
+
+  .section-desc {
+    font-size: 0.95rem;
+    line-height: 1.8;
+    color: var(--text);
+    max-width: 500px;
+    margin-bottom: 3.5rem;
+  }
+
+  /* SERVICES */
+  #services { background: var(--bg2); }
+
+  .services-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 1px;
+    background: var(--glass-border);
+    border: 1px solid var(--glass-border);
+    margin-top: 3rem;
+  }
+
+  .service-card {
+    background: var(--bg2);
+    padding: 2.5rem 2rem;
+    position: relative;
+    overflow: hidden;
+    transition: background 0.3s;
+  }
+
+  .service-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 2px;
+    background: var(--red);
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 0.3s;
+  }
+
+  .service-card:hover::before { transform: scaleX(1); }
+  .service-card:hover { background: var(--bg3); }
+
+  .service-icon {
+    font-size: 1.8rem;
+    margin-bottom: 1.2rem;
+    display: block;
+  }
+
+  .service-card h3 {
+    font-family: var(--font-display);
+    font-size: 1.6rem;
+    letter-spacing: 0.06em;
+    color: var(--white);
+    margin-bottom: 0.75rem;
+  }
+
+  .service-card p {
+    font-size: 0.85rem;
+    line-height: 1.75;
+    color: var(--muted);
+  }
+
+  /* PROJECTS */
+  #projects { background: var(--bg); }
+
+  .projects-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+    gap: 1.5rem;
+    margin-top: 3rem;
+  }
+
+  .project-card {
+    background: var(--glass);
+    border: 1px solid var(--glass-border);
+    backdrop-filter: blur(8px);
+    padding: 2rem;
+    position: relative;
+    overflow: hidden;
+    transition: border-color 0.3s, transform 0.3s;
+  }
+
+  .project-card:hover {
+    border-color: rgba(229,9,20,0.35);
+    transform: translateY(-4px);
+  }
+
+  .project-card::after {
+    content: '';
+    position: absolute;
+    bottom: 0; left: 0; right: 0;
+    height: 1px;
+    background: linear-gradient(to right, transparent, var(--red), transparent);
+    opacity: 0;
+    transition: opacity 0.3s;
+  }
+
+  .project-card:hover::after { opacity: 1; }
+
+  .project-year {
+    font-family: var(--font-mono);
+    font-size: 0.68rem;
+    letter-spacing: 0.15em;
+    color: var(--red);
+    margin-bottom: 0.8rem;
+  }
+
+  .project-card h3 {
+    font-family: var(--font-display);
+    font-size: 1.8rem;
+    letter-spacing: 0.05em;
+    color: var(--white);
+    margin-bottom: 0.6rem;
+  }
+
+  .project-card p {
+    font-size: 0.85rem;
+    line-height: 1.75;
+    color: var(--muted);
+    margin-bottom: 1.2rem;
+  }
+
+  .project-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+  }
+
+  .tag {
+    font-family: var(--font-mono);
+    font-size: 0.65rem;
+    letter-spacing: 0.1em;
+    color: var(--muted);
+    background: rgba(255,255,255,0.04);
+    border: 1px solid var(--glass-border);
+    padding: 0.25rem 0.6rem;
+  }
+
+  .project-link {
+    position: absolute;
+    top: 1.5rem; right: 1.5rem;
+    width: 32px; height: 32px;
+    border: 1px solid var(--glass-border);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--muted);
+    text-decoration: none;
+    font-size: 0.85rem;
+    transition: all 0.2s;
+  }
+
+  .project-link:hover {
+    border-color: var(--red);
+    color: var(--red);
+  }
+
+  /* ABOUT */
+  #about { background: var(--bg2); }
+
+  .about-inner {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 5rem;
+    align-items: center;
+  }
+
+  .about-stats {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1px;
+    background: var(--glass-border);
+    border: 1px solid var(--glass-border);
+    margin-top: 2.5rem;
+  }
+
+  .stat-box {
+    background: var(--bg2);
+    padding: 1.5rem;
+  }
+
+  .stat-box .num {
+    font-family: var(--font-display);
+    font-size: 2.8rem;
+    letter-spacing: 0.06em;
+    color: var(--red);
+    line-height: 1;
+  }
+
+  .stat-box .lbl {
+    font-family: var(--font-mono);
+    font-size: 0.68rem;
+    letter-spacing: 0.1em;
+    color: var(--muted);
+    text-transform: uppercase;
+    margin-top: 0.3rem;
+  }
+
+  .about-visual {
+    position: relative;
+    height: 400px;
+    border: 1px solid var(--glass-border);
+    background: var(--glass);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+  }
+
+  .about-visual-text {
+    font-family: var(--font-display);
+    font-size: 8rem;
+    color: rgba(229,9,20,0.08);
+    letter-spacing: 0.1em;
+    user-select: none;
+  }
+
+  .about-visual-center {
+    position: absolute;
+    text-align: center;
+  }
+
+  .about-visual-center .big {
+    font-family: var(--font-display);
+    font-size: 1.4rem;
+    color: var(--white);
+    letter-spacing: 0.2em;
+  }
+
+  .about-visual-center .small {
+    font-family: var(--font-mono);
+    font-size: 0.7rem;
+    color: var(--muted);
+    letter-spacing: 0.15em;
+    margin-top: 0.4rem;
+  }
+
+  /* CONTACT */
+  #contact { background: var(--bg); }
+
+  .contact-inner {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 5rem;
+  }
+
+  .contact-info { display: flex; flex-direction: column; gap: 2rem; }
+
+  .contact-item {
+    display: flex;
+    flex-direction: column;
+    gap: 0.3rem;
+    padding-bottom: 2rem;
+    border-bottom: 1px solid var(--glass-border);
+  }
+
+  .contact-item:last-child { border-bottom: none; }
+
+  .contact-item .ci-label {
+    font-family: var(--font-mono);
+    font-size: 0.65rem;
+    letter-spacing: 0.15em;
+    color: var(--red);
+    text-transform: uppercase;
+  }
+
+  .contact-item .ci-value {
+    font-size: 0.95rem;
+    color: var(--white);
+    font-weight: 400;
+  }
+
+  .contact-item .ci-sub {
+    font-size: 0.8rem;
+    color: var(--muted);
+  }
+
+  .contact-form { display: flex; flex-direction: column; gap: 1rem; }
+
+  .form-group { display: flex; flex-direction: column; gap: 0.4rem; }
+
+  .form-group label {
+    font-family: var(--font-mono);
+    font-size: 0.65rem;
+    letter-spacing: 0.12em;
+    color: var(--muted);
+    text-transform: uppercase;
+  }
+
+  .form-group input,
+  .form-group textarea,
+  .form-group select {
+    background: var(--glass);
+    border: 1px solid var(--glass-border);
+    color: var(--white);
+    padding: 0.75rem 1rem;
+    font-family: var(--font-body);
+    font-size: 0.9rem;
+    font-weight: 300;
+    outline: none;
+    transition: border-color 0.2s;
+    resize: none;
+    width: 100%;
+  }
+
+  .form-group input:focus,
+  .form-group textarea:focus {
+    border-color: rgba(229,9,20,0.5);
+  }
+
+  .form-group textarea { height: 130px; }
+
+  /* FOOTER */
+  footer {
+    padding: 2rem 4rem;
+    border-top: 1px solid var(--glass-border);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background: var(--bg2);
+  }
+
+  .footer-logo {
+    font-family: var(--font-display);
+    font-size: 1.5rem;
+    letter-spacing: 0.12em;
+    color: var(--white);
+  }
+
+  .footer-logo span { color: var(--red); }
+
+  .footer-copy {
+    font-family: var(--font-mono);
+    font-size: 0.68rem;
+    color: var(--muted);
+    letter-spacing: 0.08em;
+  }
+
+  /* DIVIDER LINE */
+  .red-line {
+    width: 48px;
+    height: 2px;
+    background: var(--red);
+    margin-bottom: 2rem;
+  }
+
+  /* ADMIN MODAL */
+  .modal-overlay {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.9);
+    z-index: 9999;
+    align-items: center;
+    justify-content: center;
+    backdrop-filter: blur(6px);
+  }
+
+  .modal-overlay.active { display: flex; }
+
+  .modal {
+    background: var(--bg2);
+    border: 1px solid var(--glass-border);
+    width: 90%;
+    max-width: 580px;
+    max-height: 90vh;
+    overflow-y: auto;
+    padding: 2.5rem;
+    position: relative;
+  }
+
+  .modal-close {
+    position: absolute;
+    top: 1.2rem; right: 1.2rem;
+    background: none;
+    border: none;
+    color: var(--muted);
+    font-size: 1.2rem;
+    cursor: pointer;
+    transition: color 0.2s;
+  }
+
+  .modal-close:hover { color: var(--white); }
+
+  .modal h2 {
+    font-family: var(--font-display);
+    font-size: 2rem;
+    letter-spacing: 0.08em;
+    color: var(--white);
+    margin-bottom: 0.4rem;
+  }
+
+  .modal p.sub {
+    font-family: var(--font-mono);
+    font-size: 0.7rem;
+    color: var(--muted);
+    letter-spacing: 0.1em;
+    margin-bottom: 2rem;
+    border-bottom: 1px solid var(--glass-border);
+    padding-bottom: 1.5rem;
+  }
+
+  .admin-tabs {
+    display: flex;
+    gap: 0;
+    margin-bottom: 2rem;
+    border: 1px solid var(--glass-border);
+  }
+
+  .admin-tab {
+    flex: 1;
+    background: transparent;
+    border: none;
+    color: var(--muted);
+    padding: 0.6rem;
+    font-family: var(--font-mono);
+    font-size: 0.68rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+
+  .admin-tab.active {
+    background: var(--red-dim);
+    color: var(--red);
+    border-bottom: 2px solid var(--red);
+  }
+
+  .admin-panel { display: none; }
+  .admin-panel.active { display: block; }
+
+  .admin-login { display: flex; flex-direction: column; gap: 1rem; }
+  .admin-login input {
+    background: var(--glass);
+    border: 1px solid var(--glass-border);
+    color: var(--white);
+    padding: 0.75rem 1rem;
+    font-family: var(--font-body);
+    font-size: 0.9rem;
+    outline: none;
+  }
+
+  .admin-login input:focus { border-color: var(--red); }
+
+  .admin-section { margin-bottom: 2rem; }
+
+  .admin-section h4 {
+    font-family: var(--font-mono);
+    font-size: 0.68rem;
+    letter-spacing: 0.12em;
+    color: var(--red);
+    text-transform: uppercase;
+    margin-bottom: 1rem;
+    padding-bottom: 0.5rem;
+    border-bottom: 1px solid var(--glass-border);
+  }
+
+  .admin-form { display: flex; flex-direction: column; gap: 0.75rem; }
+
+  .admin-form input,
+  .admin-form textarea,
+  .admin-form select {
+    background: rgba(255,255,255,0.04);
+    border: 1px solid var(--glass-border);
+    color: var(--white);
+    padding: 0.65rem 0.9rem;
+    font-family: var(--font-body);
+    font-size: 0.85rem;
+    outline: none;
+    width: 100%;
+    transition: border-color 0.2s;
+    resize: none;
+  }
+
+  .admin-form input:focus,
+  .admin-form textarea:focus { border-color: var(--red); }
+
+  .admin-form textarea { height: 90px; }
+
+  .admin-form input::placeholder,
+  .admin-form textarea::placeholder { color: var(--muted); }
+
+  .tag-input-row {
+    display: flex;
+    gap: 0.5rem;
+  }
+
+  .tag-input-row input { flex: 1; }
+
+  .tags-preview {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.35rem;
+    margin-top: 0.3rem;
+    min-height: 24px;
+  }
+
+  .tag-preview-item {
+    font-family: var(--font-mono);
+    font-size: 0.62rem;
+    color: var(--muted);
+    background: rgba(255,255,255,0.05);
+    border: 1px solid var(--glass-border);
+    padding: 0.2rem 0.5rem;
+    display: flex;
+    align-items: center;
+    gap: 0.3rem;
+    cursor: pointer;
+  }
+
+  .tag-preview-item:hover { border-color: var(--red); color: var(--red); }
+
+  .project-list { display: flex; flex-direction: column; gap: 0.5rem; margin-bottom: 1.5rem; }
+
+  .project-list-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0.6rem 0.9rem;
+    background: var(--glass);
+    border: 1px solid var(--glass-border);
+    font-size: 0.82rem;
+    color: var(--text);
+  }
+
+  .project-list-item button {
+    background: none;
+    border: none;
+    color: var(--muted);
+    cursor: pointer;
+    font-size: 0.75rem;
+    font-family: var(--font-mono);
+    transition: color 0.2s;
+  }
+
+  .project-list-item button:hover { color: var(--red); }
+
+  .msg-success {
+    background: rgba(0,200,100,0.1);
+    border: 1px solid rgba(0,200,100,0.25);
+    color: #00c864;
+    padding: 0.6rem 1rem;
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    letter-spacing: 0.08em;
+    display: none;
+    margin-top: 0.5rem;
+  }
+
+  .msg-error {
+    background: var(--red-dim);
+    border: 1px solid var(--red-glow);
+    color: var(--red);
+    padding: 0.6rem 1rem;
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    letter-spacing: 0.08em;
+    display: none;
+    margin-top: 0.5rem;
+  }
+
+  /* SCROLL ANIMATION */
+  .fade-up {
+    opacity: 0;
+    transform: translateY(30px);
+    transition: opacity 0.7s ease, transform 0.7s ease;
+  }
+
+  .fade-up.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  /* RESPONSIVE */
+  @media (max-width: 900px) {
+    nav { padding: 1rem 1.5rem; }
+    .nav-links { display: none; }
+    section { padding: 5rem 1.5rem; }
+    .hero { padding: 0 1.5rem; }
+    .about-inner,
+    .contact-inner { grid-template-columns: 1fr; gap: 3rem; }
+    footer { padding: 1.5rem; flex-direction: column; gap: 0.5rem; }
+    .hero h1 { font-size: clamp(3.5rem, 14vw, 7rem); }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a href="#" class="nav-logo">VIVIR<span>O</span></a>
+  <ul class="nav-links">
+    <li><a href="#services">Services</a></li>
+    <li><a href="#projects">Projects</a></li>
+    <li><a href="#about">About</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+  <button class="nav-admin-btn" onclick="openAdminModal()">[ ADMIN ]</button>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="home">
+  <div class="hero-grid-lines"></div>
+  <div class="hero-bg-line"></div>
+  <div class="hero-content">
+    <div class="hero-tag">Based in Sri Lanka &nbsp;·&nbsp; Available Worldwide</div>
+    <h1>BUILD.<br><span class="accent">LAUNCH.</span><br>GROW.</h1>
+    <p class="hero-sub">VIVIRO — Web & Tech Studio</p>
+    <p class="hero-desc">We craft digital products that matter — from custom websites to web-based POS systems and full-stack tech solutions for modern businesses.</p>
+    <div class="hero-cta">
+      <a href="#projects" class="btn-primary">View Projects</a>
+      <a href="#contact" class="btn-ghost">Get in Touch</a>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section id="services">
+  <div class="section-label">What We Do</div>
+  <div class="section-title">SERVICES</div>
+  <div class="red-line"></div>
+  <p class="section-desc">Clean, functional, and fast digital solutions built for real-world use. No bloat. No templates. Just what you need.</p>
+
+  <div class="services-grid">
+    <div class="service-card fade-up">
+      <span class="service-icon">⬡</span>
+      <h3>Website Building</h3>
+      <p>Custom websites designed from scratch. Landing pages, business sites, e-commerce, and portfolios — built for performance and conversion.</p>
+    </div>
+    <div class="service-card fade-up">
+      <span class="service-icon">◈</span>
+      <h3>Web-Based POS</h3>
+      <p>Cloud-based point-of-sale systems for retail, restaurants, and service businesses. Access from any device, anywhere, anytime.</p>
+    </div>
+    <div class="service-card fade-up">
+      <span class="service-icon">◎</span>
+      <h3>Web Applications</h3>
+      <p>Custom web apps that solve specific business problems — dashboards, booking systems, admin panels, and internal tools.</p>
+    </div>
+    <div class="service-card fade-up">
+      <span class="service-icon">⬙</span>
+      <h3>Tech Consulting</h3>
+      <p>Not sure what you need? We help you map out the right tech stack and approach for your project before you spend a rupee.</p>
+    </div>
+  </div>
+</section>
+
+<!-- PROJECTS -->
+<section id="projects">
+  <div class="section-label">Work</div>
+  <div class="section-title">PROJECTS</div>
+  <div class="red-line"></div>
+  <p class="section-desc">A selection of what we've built. Real products, real clients, real impact.</p>
+
+  <div class="projects-grid" id="projects-grid">
+    <!-- Populated by JS -->
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="about-inner">
+    <div>
+      <div class="section-label">Who We Are</div>
+      <div class="section-title">ABOUT<br>VIVIRO</div>
+      <div class="red-line"></div>
+      <p style="font-size:0.95rem;line-height:1.85;color:var(--text);margin-bottom:1.5rem;">
+        VIVIRO is a tech studio focused on building smart, minimal, and effective digital products. We specialize in websites, web-based POS systems, and custom web applications for startups and growing businesses.
+      </p>
+      <p style="font-size:0.95rem;line-height:1.85;color:var(--muted);">
+        Based in Sri Lanka, working globally. We believe great software doesn't have to be complicated — it just has to work.
+      </p>
+      <div class="about-stats">
+        <div class="stat-box"><div class="num">10+</div><div class="lbl">Projects Delivered</div></div>
+        <div class="stat-box"><div class="num">5+</div><div class="lbl">Happy Clients</div></div>
+        <div class="stat-box"><div class="num">3+</div><div class="lbl">Years Experience</div></div>
+        <div class="stat-box"><div class="num">2</div><div class="lbl">Core Services</div></div>
+      </div>
+    </div>
+    <div class="about-visual fade-up">
+      <div class="about-visual-text">VVR</div>
+      <div class="about-visual-center">
+        <div class="big">VIVIRO</div>
+        <div class="small">BUILD · LAUNCH · GROW</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="section-label">Say Hello</div>
+  <div class="section-title">LET'S TALK</div>
+  <div class="red-line"></div>
+
+  <div class="contact-inner">
+    <div class="contact-info fade-up">
+      <div class="contact-item">
+        <div class="ci-label">Email</div>
+        <div class="ci-value">hello@viviro.lk</div>
+        <div class="ci-sub">We reply within 24 hours</div>
+      </div>
+      <div class="contact-item">
+        <div class="ci-label">Phone / WhatsApp</div>
+        <div class="ci-value">+94 XX XXX XXXX</div>
+        <div class="ci-sub">Available Mon–Sat, 9AM–7PM</div>
+      </div>
+      <div class="contact-item">
+        <div class="ci-label">Location</div>
+        <div class="ci-value">Colombo, Sri Lanka</div>
+        <div class="ci-sub">Working with clients worldwide</div>
+      </div>
+      <div class="contact-item">
+        <div class="ci-label">Social</div>
+        <div class="ci-value">@viviro.lk</div>
+        <div class="ci-sub">Instagram · LinkedIn · Facebook</div>
+      </div>
+    </div>
+
+    <div class="fade-up">
+      <form class="contact-form" onsubmit="handleContactForm(event)">
+        <div class="form-group">
+          <label>Your Name</label>
+          <input type="text" placeholder="Ashan Perera" required>
+        </div>
+        <div class="form-group">
+          <label>Email</label>
+          <input type="email" placeholder="you@example.com" required>
+        </div>
+        <div class="form-group">
+          <label>What do you need?</label>
+          <select>
+            <option value="">Select a service</option>
+            <option>Website</option>
+            <option>POS System</option>
+            <option>Web Application</option>
+            <option>Tech Consulting</option>
+            <option>Other</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>Message</label>
+          <textarea placeholder="Tell us about your project..."></textarea>
+        </div>
+        <button type="submit" class="btn-primary" style="width:100%;text-align:center;">Send Message →</button>
+        <div id="form-success" class="msg-success">Message sent! We'll get back to you soon.</div>
+      </form>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-logo">VIVIR<span>O</span></div>
+  <div class="footer-copy">© 2025 VIVIRO. All rights reserved. · Sri Lanka</div>
+</footer>
+
+<!-- ADMIN MODAL -->
+<div class="modal-overlay" id="admin-modal">
+  <div class="modal">
+    <button class="modal-close" onclick="closeAdminModal()">✕</button>
+    <h2>ADMIN</h2>
+    <p class="sub">VIVIRO Control Panel · Manage Projects</p>
+
+    <div id="admin-login-screen">
+      <div class="admin-login">
+        <input type="password" id="admin-pass" placeholder="Enter admin password" onkeydown="if(event.key==='Enter')checkLogin()">
+        <button class="btn-primary" onclick="checkLogin()">Login →</button>
+        <div id="login-error" class="msg-error">Incorrect password.</div>
+      </div>
+    </div>
+
+    <div id="admin-dashboard" style="display:none;">
+      <div class="admin-tabs">
+        <button class="admin-tab active" onclick="switchTab('add')">+ Add Project</button>
+        <button class="admin-tab" onclick="switchTab('manage')">Manage</button>
+      </div>
+
+      <div id="tab-add" class="admin-panel active">
+        <div class="admin-section">
+          <h4>New Project</h4>
+          <div class="admin-form">
+            <input type="text" id="p-title" placeholder="Project Title">
+            <textarea id="p-desc" placeholder="Short description of the project..."></textarea>
+            <input type="text" id="p-year" placeholder="Year (e.g. 2025)">
+            <input type="url" id="p-link" placeholder="Project URL (optional)">
+            <div class="tag-input-row">
+              <input type="text" id="p-tag-input" placeholder="Add tag (e.g. React, POS)" onkeydown="if(event.key==='Enter'){addTag();event.preventDefault();}">
+              <button class="btn-ghost" onclick="addTag()" style="padding:0.5rem 1rem;white-space:nowrap;font-size:0.75rem;">+ Add</button>
+            </div>
+            <div class="tags-preview" id="tags-preview"></div>
+            <button class="btn-primary" onclick="saveProject()">Save Project →</button>
+            <div id="save-success" class="msg-success">Project saved and published!</div>
+            <div id="save-error" class="msg-error">Please fill in title and description.</div>
+          </div>
+        </div>
+      </div>
+
+      <div id="tab-manage" class="admin-panel">
+        <div class="admin-section">
+          <h4>Existing Projects</h4>
+          <div class="project-list" id="admin-project-list"></div>
+          <p id="no-projects" style="font-size:0.8rem;color:var(--muted);font-family:var(--font-mono);">No projects yet.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+// ─── CONFIG ─────────────────────────────────────────────
+const ADMIN_PASSWORD = 'viviro2025';
+
+// ─── DEFAULT PROJECTS ───────────────────────────────────
+const DEFAULT_PROJECTS = [
+  {
+    id: 'default-1',
+    title: 'POS PRO',
+    desc: 'A full-featured web-based point-of-sale system built for a retail chain. Includes inventory management, real-time sales reporting, and multi-user access.',
+    year: '2024',
+    link: '',
+    tags: ['POS', 'React', 'Node.js', 'MySQL']
+  },
+  {
+    id: 'default-2',
+    title: 'BRAND STUDIO',
+    desc: 'Complete website and digital identity for a local fashion brand. Built with custom CMS so the client can update content without any technical knowledge.',
+    year: '2024',
+    link: '',
+    tags: ['Website', 'CMS', 'E-commerce']
+  },
+  {
+    id: 'default-3',
+    title: 'BOOKING SYS',
+    desc: 'Online appointment booking system for a medical clinic. Patients can schedule visits, receive SMS reminders, and doctors can manage their calendars.',
+    year: '2023',
+    link: '',
+    tags: ['Web App', 'Scheduling', 'SMS Integration']
+  }
+];
+
+// ─── STATE ──────────────────────────────────────────────
+let currentTags = [];
+let projects = [];
+let adminLoggedIn = false;
+
+// ─── STORAGE ─────────────────────────────────────────────
+function loadProjects() {
+  try {
+    const stored = localStorage.getItem('viviro_projects');
+    if (stored) {
+      projects = JSON.parse(stored);
+    } else {
+      projects = [...DEFAULT_PROJECTS];
+      saveProjectsToStorage();
+    }
+  } catch(e) {
+    projects = [...DEFAULT_PROJECTS];
+  }
+  renderProjects();
+}
+
+function saveProjectsToStorage() {
+  try {
+    localStorage.setItem('viviro_projects', JSON.stringify(projects));
+  } catch(e) {}
+}
+
+// ─── RENDER PROJECTS ─────────────────────────────────────
+function renderProjects() {
+  const grid = document.getElementById('projects-grid');
+  grid.innerHTML = '';
+  if (projects.length === 0) {
+    grid.innerHTML = '<p style="color:var(--muted);font-family:var(--font-mono);font-size:0.8rem;">No projects yet.</p>';
+    return;
+  }
+  projects.forEach((p, i) => {
+    const card = document.createElement('div');
+    card.className = 'project-card fade-up';
+    card.style.transitionDelay = (i * 0.1) + 's';
+    card.innerHTML = `
+      <div class="project-year">— ${p.year || '2025'}</div>
+      <h3>${escapeHtml(p.title)}</h3>
+      <p>${escapeHtml(p.desc)}</p>
+      <div class="project-tags">
+        ${(p.tags || []).map(t => `<span class="tag">${escapeHtml(t)}</span>`).join('')}
+      </div>
+      ${p.link ? `<a href="${escapeHtml(p.link)}" target="_blank" class="project-link">↗</a>` : ''}
+    `;
+    grid.appendChild(card);
+  });
+  observeFadeUps();
+}
+
+function escapeHtml(str) {
+  const d = document.createElement('div');
+  d.textContent = str || '';
+  return d.innerHTML;
+}
+
+// ─── ADMIN MODAL ────────────────────────────────────────
+function openAdminModal() {
+  document.getElementById('admin-modal').classList.add('active');
+  document.getElementById('admin-pass').value = '';
+  hide('login-error');
+  if (!adminLoggedIn) {
+    show('admin-login-screen', 'block');
+    hide('admin-dashboard');
+  }
+}
+
+function closeAdminModal() {
+  document.getElementById('admin-modal').classList.remove('active');
+}
+
+function checkLogin() {
+  const pw = document.getElementById('admin-pass').value;
+  if (pw === ADMIN_PASSWORD) {
+    adminLoggedIn = true;
+    hide('admin-login-screen');
+    show('admin-dashboard', 'block');
+    renderAdminList();
+  } else {
+    show('login-error', 'block');
+  }
+}
+
+// ─── TABS ───────────────────────────────────────────────
+function switchTab(tab) {
+  document.querySelectorAll('.admin-tab').forEach(t => t.classList.remove('active'));
+  document.querySelectorAll('.admin-panel').forEach(p => p.classList.remove('active'));
+  document.getElementById('tab-' + tab).classList.add('active');
+  event.target.classList.add('active');
+  if (tab === 'manage') renderAdminList();
+}
+
+// ─── TAGS ───────────────────────────────────────────────
+function addTag() {
+  const input = document.getElementById('p-tag-input');
+  const val = input.value.trim();
+  if (val && !currentTags.includes(val)) {
+    currentTags.push(val);
+    renderTagsPreview();
+    input.value = '';
+  }
+}
+
+function renderTagsPreview() {
+  const c = document.getElementById('tags-preview');
+  c.innerHTML = currentTags.map(t =>
+    `<span class="tag-preview-item" onclick="removeTag('${t}')">${escapeHtml(t)} ×</span>`
+  ).join('');
+}
+
+function removeTag(tag) {
+  currentTags = currentTags.filter(t => t !== tag);
+  renderTagsPreview();
+}
+
+// ─── SAVE PROJECT ────────────────────────────────────────
+function saveProject() {
+  const title = document.getElementById('p-title').value.trim();
+  const desc = document.getElementById('p-desc').value.trim();
+  const year = document.getElementById('p-year').value.trim() || new Date().getFullYear().toString();
+  const link = document.getElementById('p-link').value.trim();
+
+  hide('save-success'); hide('save-error');
+
+  if (!title || !desc) {
+    show('save-error', 'block'); return;
+  }
+
+  const newProject = {
+    id: 'proj-' + Date.now(),
+    title: title.toUpperCase(),
+    desc, year, link,
+    tags: [...currentTags]
+  };
+
+  projects.unshift(newProject);
+  saveProjectsToStorage();
+  renderProjects();
+
+  // Reset
+  document.getElementById('p-title').value = '';
+  document.getElementById('p-desc').value = '';
+  document.getElementById('p-year').value = '';
+  document.getElementById('p-link').value = '';
+  currentTags = [];
+  renderTagsPreview();
+
+  show('save-success', 'block');
+  setTimeout(() => hide('save-success'), 3000);
+}
+
+// ─── ADMIN LIST ─────────────────────────────────────────
+function renderAdminList() {
+  const list = document.getElementById('admin-project-list');
+  const empty = document.getElementById('no-projects');
+  list.innerHTML = '';
+  if (projects.length === 0) {
+    empty.style.display = 'block'; return;
+  }
+  empty.style.display = 'none';
+  projects.forEach(p => {
+    const item = document.createElement('div');
+    item.className = 'project-list-item';
+    item.innerHTML = `
+      <span>${escapeHtml(p.title)} <span style="color:var(--muted);font-family:var(--font-mono);font-size:0.68rem;">${p.year}</span></span>
+      <button onclick="deleteProject('${p.id}')">Delete ×</button>
+    `;
+    list.appendChild(item);
+  });
+}
+
+function deleteProject(id) {
+  projects = projects.filter(p => p.id !== id);
+  saveProjectsToStorage();
+  renderProjects();
+  renderAdminList();
+}
+
+// ─── CONTACT FORM ────────────────────────────────────────
+function handleContactForm(e) {
+  e.preventDefault();
+  const s = document.getElementById('form-success');
+  s.style.display = 'block';
+  e.target.reset();
+  setTimeout(() => s.style.display = 'none', 4000);
+}
+
+// ─── UTILS ───────────────────────────────────────────────
+function show(id, type) { document.getElementById(id).style.display = type || 'block'; }
+function hide(id) { document.getElementById(id).style.display = 'none'; }
+
+// ─── SMOOTH SCROLL ───────────────────────────────────────
+document.querySelectorAll('a[href^="#"]').forEach(a => {
+  a.addEventListener('click', e => {
+    e.preventDefault();
+    const target = document.querySelector(a.getAttribute('href'));
+    if (target) target.scrollIntoView({ behavior: 'smooth' });
+  });
+});
+
+// ─── FADE-UP OBSERVER ────────────────────────────────────
+function observeFadeUps() {
+  const observer = new IntersectionObserver(entries => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) entry.target.classList.add('visible');
+    });
+  }, { threshold: 0.12 });
+  document.querySelectorAll('.fade-up').forEach(el => observer.observe(el));
+}
+
+// ─── CLOSE MODAL ON OVERLAY CLICK ────────────────────────
+document.getElementById('admin-modal').addEventListener('click', function(e) {
+  if (e.target === this) closeAdminModal();
+});
+
+// ─── INIT ────────────────────────────────────────────────
+loadProjects();
+observeFadeUps();
+</script>
+</body>
+</html>
